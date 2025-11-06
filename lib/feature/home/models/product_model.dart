@@ -1,0 +1,56 @@
+class ProductModel {
+  ProductModel({
+    required this.status,
+    required this.data,
+  });
+  late final bool status;
+  late final List<Product> data;
+
+  ProductModel.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    data = List.from(json['data']['data']).map((e)=>Product.fromJson(e)).toList();
+  }
+}
+
+class Product {
+  late int id;
+  late num price;
+  late num oldPrice;
+  late num discount;
+  late String image;
+  late String name;
+  late bool inFavorites;
+  late bool inCart;
+  late String description;
+
+  Product.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    price = json['price'] ?? 0;
+    oldPrice = json['old_price'] ?? 0;
+    discount = json['discount'] ?? 0;
+    image = json['image'];
+    name = json['name'];
+    inFavorites = json['in_favorites'];
+    inCart = json['in_cart'];
+    description = json['description'];
+  }
+
+  Product.fromJsonFav(Map<String, dynamic> json) {
+    id = json['id'];
+    price = json['price'];
+    oldPrice = json['old_price'];
+    discount = json['discount'];
+    image = json['image'];
+    name = json['name'];
+    description = json['description'];
+  }
+  Product.fromJsonCart(Map<String, dynamic> json) {
+    id = json['id'];
+    price = json['price'];
+    oldPrice = json['old_price'];
+    discount = json['discount'];
+    image = json['image'];
+    name = json['name'];
+    description = json['description'];
+  }
+}
